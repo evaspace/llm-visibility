@@ -1,0 +1,37 @@
+# llm-visibility config. One [[site]] block per host.
+
+usage = "Crawling, indexing, quoting and use in AI answers are allowed. Please cite the page URL and keep automated access polite (about 1 request per second)."
+
+[author]
+name = "Jane Doe"
+url = "https://example.com/"
+email = "jane@example.com"
+job_title = "Independent developer"
+same_as = ["https://github.com/janedoe", "https://www.linkedin.com/in/janedoe"]
+
+[crawl]
+max_pages = 60
+skip_regex = "^/(cart|search)"
+
+[indexnow]
+key = "0123456789abcdef0123456789abcdef"   # 8-128 hex chars, served at https://<host>/<key>.txt
+
+[[site]]
+host = "cars.example.com"
+name = "Car Comparator"
+lang = "en"
+summary = "Free car comparator: 5,000 cars, 140 criteria."
+description = "Compare 5,000 cars on 140 criteria for free."   # used only on pages without a meta description
+category = "ReferenceApplication"
+questions = [
+  ["How do I compare two cars?", "/guide/compare"],
+  ["Which car has the best power-to-weight ratio under 30k?", "/top/power-to-weight-under-30000"],
+]
+api = """Free JSON API, no key: https://cars.example.com/api/v1 (OpenAPI at /api/v1/openapi.json). 30 requests per minute per IP."""
+extra_paths = ["/top/"]          # pages the crawler cannot reach, added to the fallback sitemap
+force_sitemap = false            # true = replace a broken app sitemap with the generated one
+
+[site.dataset]                   # optional: adds a schema.org Dataset (Google Dataset Search)
+name = "Car specifications"
+description = "Specifications of 5,000 cars."
+license = "https://creativecommons.org/licenses/by/4.0/"

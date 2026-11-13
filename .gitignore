@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+pages.json
+out/
+.pytest_cache/

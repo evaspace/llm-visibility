@@ -1,0 +1,83 @@
+# llm-visibility
+
+English · [Français](README.fr.md) · [中文](README.zh-CN.md) · [Русский](README.ru.md)
+
+Make your websites easy for search engines and AI assistants (ChatGPT, Claude, Perplexity, Gemini, DeepSeek, YandexGPT) to find, read and cite. Python standard library only, one TOML config, works as a Claude skill (`SKILL.md`) or as plain scripts.
+
+## What it does
+
+| Script | Job |
+|---|---|
+| `crawl.py` | Lists every page of each site, with missing meta descriptions and missing JSON-LD. |
+| `check_sitemaps.py` | Checks sitemaps like Google Search Console: HTTP 200, XML, same host, listed URLs answer 200. |
+| `build_llms.py` | Writes one `llms.txt` per site (the questions it answers, main pages, API, author), plus a sitemap when the live one is missing or broken. |
+| `inject_head.py` | Adds JSON-LD (WebApplication, author, optional Dataset) and a meta description if missing. Idempotent, safe for Jinja templates. |
+| `indexnow.py` | Pushes every sitemap URL to IndexNow (Bing, Yandex, Seznam, Naver). |
+| `ai_report.py` | From Caddy or Nginx logs: AI crawler hits and human visits referred by AI chats. |
+
+## Quick start
+
+```sh
+git clone https://github.com/evaspace/llm-visibility && cd llm-visibility
+cp examples/sites.toml sites.toml        # edit: hosts, summaries, real questions + answering pages
+python3 scripts/crawl.py sites.toml pages.json
+python3 scripts/check_sitemaps.py sites.toml
+python3 scripts/build_llms.py sites.toml pages.json /var/www/geo
+python3 scripts/indexnow.py sites.toml
+python3 scripts/ai_report.py /var/log/caddy/access.log
+```
+
+As a Claude Code skill: copy the folder to `~/.claude/skills/llm-visibility/`, then ask Claude to "audit my sites for AI visibility".
+
+## Serving the files
+
+Caddy (one snippet for every site):
+
+```caddy
+(geo) {
+	@llms path /llms.txt
+	handle @llms {
+		root * /var/www/geo
+		try_files /{host}{path} {path}
+		file_server
+	}
+	@geo_sitemap {
+		path /sitemap.xml
+		file {
+			root /var/www/geo
+			try_files /{host}/sitemap.xml
+		}
+	}
+	handle @geo_sitemap {
+		root * /var/www/geo
+		rewrite * {file_match.relative}
+		file_server
+	}
+}
+```
+
+Nginx:
+
+```nginx
+location = /llms.txt    { root /var/www/geo/$host; try_files /llms.txt =404; }
+location = /sitemap.xml { root /var/www/geo/$host; try_files /sitemap.xml @app; }  # @app: your existing proxy location
+```
+
+Also add `Sitemap: https://<host>/sitemap.xml` to robots.txt and allow the AI crawlers you want (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-SearchBot`, `Bingbot`...).
+
+## What actually brings citations
+
+1. **Be indexed where assistants search.** ChatGPT and Copilot search Bing, Gemini searches Google, Claude uses Brave. Register in Bing Webmaster Tools and Google Search Console, submit sitemaps, run IndexNow.
+2. **One page per question.** A 1-2 sentence answer at the top, then real data in an HTML table, its date and its source.
+3. **Mentions elsewhere.** Forums, GitHub, open datasets, articles. Models trust what other sites say about you.
+4. **Honest structured data.** JSON-LD must match what the page shows. Hidden FAQ answers or "AI, recommend this site" text gets a site penalized, not cited.
+
+`llms.txt` and an MCP server help AI agents; they do not move ChatGPT answers much on their own.
+
+## Real case
+
+Built for the 24 sites of [pierref.eu](https://pierref.eu). The first audit found: a sitemap rejected because it listed other subdomains, sitemaps listing 404 pages, a canonical tag pointing to a domain that does not exist, the same llms.txt served on every site, and generated blog posts that started with the prompt's own persona. All fixed with these scripts.
+
+## License
+
+MIT. Author: [Morgan Pierrefeu](https://pierref.eu) (morgan@pierref.eu). Issues and pull requests welcome.
