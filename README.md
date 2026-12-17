@@ -4,6 +4,8 @@ English · [Français](README.fr.md) · [中文](README.zh-CN.md) · [Русск
 
 Make your websites easy for search engines and AI assistants (ChatGPT, Claude, Perplexity, Gemini, DeepSeek, YandexGPT) to find, read and cite. Python standard library only, one TOML config, works as a Claude skill (`SKILL.md`) or as plain scripts.
 
+<img src="docs/run-fusee.png" width="820" alt="Real run on fusee.pierref.eu, 17 December 2026: crawl.py finds 37 pages, 0 without description and 2 without JSON-LD; check_sitemaps.py reports 17 URLs OK; build_llms.py writes llms.txt, whose first lines list the site summary, its language and its main pages">
+
 ## What it does
 
 | Script | Job |

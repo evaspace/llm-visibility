@@ -4,6 +4,8 @@
 
 Помогает поисковикам и ИИ-ассистентам (ChatGPT, Claude, Perplexity, Gemini, DeepSeek, YandexGPT) находить, читать и цитировать ваши сайты. Только стандартная библиотека Python, один конфиг TOML, работает как навык Claude (`SKILL.md`) или как обычные скрипты.
 
+<img src="docs/run-fusee.png" width="820" alt="Real run on fusee.pierref.eu, 17 December 2026: crawl.py finds 37 pages, 0 without description and 2 without JSON-LD; check_sitemaps.py reports 17 URLs OK; build_llms.py writes llms.txt, whose first lines list the site summary, its language and its main pages">
+
 ## Что делает
 
 | Скрипт | Задача |

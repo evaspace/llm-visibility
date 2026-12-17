@@ -4,6 +4,8 @@
 
 让搜索引擎和 AI 助手（ChatGPT、Claude、Perplexity、Gemini、DeepSeek、YandexGPT）更容易找到、读懂并引用你的网站。仅使用 Python 标准库，一个 TOML 配置文件，可作为 Claude 技能（`SKILL.md`）使用，也可直接运行脚本。
 
+<img src="docs/run-fusee.png" width="820" alt="Real run on fusee.pierref.eu, 17 December 2026: crawl.py finds 37 pages, 0 without description and 2 without JSON-LD; check_sitemaps.py reports 17 URLs OK; build_llms.py writes llms.txt, whose first lines list the site summary, its language and its main pages">
+
 ## 功能
 
 | 脚本 | 作用 |
