@@ -17,7 +17,18 @@ Make your websites easy for search engines and AI assistants (ChatGPT, Claude, P
 | `indexnow.py` | Pushes every sitemap URL to IndexNow (Bing, Yandex, Seznam, Naver). |
 | `ai_report.py` | From Caddy or Nginx logs: AI crawler hits and human visits referred by AI chats. |
 
-## Quick start
+## Try it on your site
+
+No account, no config file, nothing to install besides [uv](https://docs.astral.sh/uv/). It only reads public pages:
+
+```sh
+uvx --from git+https://github.com/evaspace/llm-visibility llm-visibility audit example.com
+```
+
+It lists the pages without description or JSON-LD, the sitemap errors and a missing `llms.txt`, and exits with code 1 if there is
+something to fix, so it also works in CI. `pip install git+https://github.com/evaspace/llm-visibility` installs the command for good.
+
+## Fix it
 
 ```sh
 git clone https://github.com/evaspace/llm-visibility && cd llm-visibility
@@ -29,7 +40,10 @@ python3 scripts/indexnow.py sites.toml
 python3 scripts/ai_report.py /var/log/caddy/access.log
 ```
 
-As a Claude Code skill: copy the folder to `~/.claude/skills/llm-visibility/`, then ask Claude to "audit my sites for AI visibility".
+Each script is also a subcommand of the installed tool (`llm-visibility --help`).
+
+As a skill for Claude Code, Codex, Cursor, Gemini CLI and other agents: `npx skills add evaspace/llm-visibility`, then ask
+"audit my sites for AI visibility".
 
 ## Serving the files
 

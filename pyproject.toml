@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-visibility"
+version = "0.2.0"
+description = "Audit and fix website visibility for search engines and AI assistants: llms.txt, JSON-LD, sitemaps, IndexNow"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Morgan Pierrefeu" }]
+requires-python = ">=3.11"
+
+[project.scripts]
+llm-visibility = "llm_visibility.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/evaspace/llm-visibility"
+
+[tool.setuptools]
+packages = ["llm_visibility"]
+package-dir = { llm_visibility = "scripts" }

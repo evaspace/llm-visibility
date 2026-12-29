@@ -49,3 +49,24 @@ def test_ai_report_parses_caddy_and_combined():
     bots, refs = ai_report.report([caddy, nginx, "garbage"])
     assert bots[("a.com", "ChatGPT-User")] == 1 and bots[("?", "PerplexityBot")] == 1
     assert refs[("a.com", "chatgpt.com")] == 1 and refs[("?", "perplexity.ai")] == 1
+
+
+def test_site_address_instead_of_config():
+    for given in ("example.com", "https://example.com/page"):
+        assert load(given)["site"] == [{"host": "example.com", "lang": "en", "questions": []}]
+
+
+def test_audit_lists_problems(monkeypatch, capsys):
+    import check_sitemaps
+    import cli
+    import common
+    import crawl
+    page = b"<html><head><title>T</title></head><body>hi</body></html>"
+
+    def get(url, **kw):
+        return (200, "text/html", page, url) if url == "https://example.com/" else (404, "", b"", url)
+    for module in (common, crawl, check_sitemaps):
+        monkeypatch.setattr(module, "get", get)
+    assert cli.audit(load("example.com")) == 1
+    out = capsys.readouterr().out
+    assert "1 of 1 pages without meta description: /" in out and "no llms.txt" in out and "sitemap.xml: HTTP 404" in out

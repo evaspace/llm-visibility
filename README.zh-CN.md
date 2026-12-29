@@ -19,6 +19,12 @@
 
 ## 快速开始
 
+无需配置，直接检查：
+
+```sh
+uvx --from git+https://github.com/evaspace/llm-visibility llm-visibility audit example.com
+```
+
 ```sh
 git clone https://github.com/evaspace/llm-visibility && cd llm-visibility
 cp examples/sites.toml sites.toml        # 填写：域名、简介、真实问题及回答该问题的页面

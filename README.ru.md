@@ -19,6 +19,12 @@
 
 ## Быстрый старт
 
+Проверка без настройки:
+
+```sh
+uvx --from git+https://github.com/evaspace/llm-visibility llm-visibility audit example.com
+```
+
 ```sh
 git clone https://github.com/evaspace/llm-visibility && cd llm-visibility
 cp examples/sites.toml sites.toml        # заполнить: домены, описания, реальные вопросы + страницы с ответом

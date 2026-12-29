@@ -1,14 +1,21 @@
 """Shared helpers: config loading (TOML, stdlib only) and HTTP GET."""
+import re
 import sys
 import tomllib
+import urllib.error
 import urllib.request
 
 UA = "llm-visibility/1.0 (+https://github.com/evaspace/llm-visibility)"
 
 
 def load(path):
-    with open(path, "rb") as f:
-        cfg = tomllib.load(f)
+    """Config from a TOML file, or a bare site address (example.com) for a run without any file."""
+    host = re.sub(r"^https?://|/.*$", "", str(path))
+    if re.fullmatch(r"[\w-]+(\.[\w-]+)+", host) and not host.endswith(".toml"):
+        cfg = {"site": [{"host": host}]}
+    else:
+        with open(path, "rb") as f:
+            cfg = tomllib.load(f)
     cfg.setdefault("site", [])
     for s in cfg["site"]:
         s.setdefault("lang", "en")
@@ -30,5 +37,5 @@ def get(url, timeout=15, ua=UA):
 
 def config_arg():
     if len(sys.argv) < 2:
-        sys.exit(f"usage: {sys.argv[0]} sites.toml [...]")
+        sys.exit(f"usage: {sys.argv[0]} sites.toml|example.com [...]")
     return load(sys.argv[1])

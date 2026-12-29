@@ -31,7 +31,8 @@ def public_pages(pages):
 
 def llms(cfg, s, pages):
     host = s["host"]
-    lines = [f"# {s.get('name', host)} ({host})", "", f"> {s.get('summary', '')}", "",
+    summary = s.get("summary") or next((p.get("desc") for p in pages if p["path"] == "/"), None) or ""
+    lines = [f"# {s.get('name', host)} ({host})", "", f"> {summary}", "",
              f"Site language: {LANGS.get(s['lang'], s['lang'])}."
              + (" Translations: " + " · ".join(f"https://{host}{t}" for t in s["translations"]) if s.get("translations") else ""), ""]
     if s["questions"]:

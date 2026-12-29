@@ -19,6 +19,12 @@ Rends tes sites faciles à trouver, lire et citer pour les moteurs de recherche 
 
 ## Démarrage rapide
 
+Essai sans rien configurer :
+
+```sh
+uvx --from git+https://github.com/evaspace/llm-visibility llm-visibility audit example.com
+```
+
 ```sh
 git clone https://github.com/evaspace/llm-visibility && cd llm-visibility
 cp examples/sites.toml sites.toml        # à remplir : domaines, résumés, vraies questions + page qui répond
